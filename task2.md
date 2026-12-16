@@ -1,4 +1,4 @@
-### Task 2 Steps
+# Task 2 Steps
 
 ## Vagrant 
 Fast and easy way to spin up VMs using code (IAC). The VMs are run in VirtualBox like in task 1 but this is a more automated approach - whole set up in one file and start up with `vagrant up`.

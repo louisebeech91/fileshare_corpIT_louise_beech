@@ -1,4 +1,4 @@
-### Task 1 Steps
+# Task 1 Steps
 
 ## Create VMs to act as a NFS server and clients 
 

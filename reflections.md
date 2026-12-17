@@ -17,3 +17,21 @@ I had two options for the IP address in the export file for the server. A cleane
 I decided to for the other option which is stricter since it only grants access to my two nfs clients and that is all I need in this case. I have specified the IP addresses of my two nfs clients, separated by a space.
 ![IP addresses in nfs_server export file](images/nfs_export_file_IP.png)
 
+## Ansible `inventory.ini`
+
+I found an issue when pinging my `inventory.ini` to check it. 
+```bash
+ansible all -i inventory.ini -m ping
+```
+It came back `UNREACHABLE! Failed to connect to the host via ssh..`
+With help of LLM I managed to understand the issue and come up with a soulution:
+I copied each VM's private key from my repo into WSL (`~/.ssh/vagrant/`) and changed permission to 600. On my Windows computer, the keys in the repo's `.vagrant` folder show up in WSL with permissions 0777, so ssh refuses them with "UNPROTECTED PRIVATE KEY FILE". Now Ansible uses the copies instead of the relative path to the original key files. In WSL:
+```bash
+REPO=/mnt/c/Users/louis/Documents/github/fileshare_corpIT/Vagrant
+mkdir -p ~/.ssh/vagrant
+for vm in nfs-server-iac nfs-client1-iac nfs-client2-iac; do
+  cp $REPO/.vagrant/machines/$vm/virtualbox/private_key ~/.ssh/vagrant/$vm
+  chmod 600 ~/.ssh/vagrant/$vm
+done
+```
+

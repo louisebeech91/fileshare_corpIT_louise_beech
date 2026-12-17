@@ -61,6 +61,7 @@ nfs_group=nfsusers
         groups: "{{ nfs_group }}"
         append: true
 
+
     - name: Create export directory
       ansible.builtin.file:
         path: "{{ nfs_export_path }}"
@@ -68,6 +69,7 @@ nfs_group=nfsusers
         owner: root
         group: "{{ nfs_group }}"
         mode: "2770" 
+
     - name: Group rwx ACL on export directory
       ansible.posix.acl:
         path: "{{ nfs_export_path }}"
@@ -84,22 +86,26 @@ nfs_group=nfsusers
         permissions: rwx
         default: true
         state: present
+
     - name: Configure /etc/exports
       ansible.builtin.lineinfile: 
         path: /etc/exports
         line: "{{ nfs_export_path }} {{ nfs_client_network }}(rw,sync,no_subtree_check)"
         create: true 
       notify: Re-export shares 
+
     - name: Enable and start NFS server
       ansible.builtin.service:
         name: nfs-server
         state: started
         enabled: true
+
     - name: Check if firewalld is active
       ansible.builtin.command: systemctl is-active firewalld
       register: firewalld_state 
       changed_when: false 
       failed_when: false 
+
     - name: Open NFS in firewalld
       ansible.posix.firewalld:
         service: nfs 
@@ -107,9 +113,11 @@ nfs_group=nfsusers
         immediate: true
         state: enabled
       when: firewalld_state.stdout == "active" 
+
   handlers:
     - name: Re-export shares
       ansible.builtin.command: exportfs -ra
+
 - name: Configure NFS clients
   hosts: nfs_clients
   become: true
@@ -118,10 +126,12 @@ nfs_group=nfsusers
       ansible.builtin.dnf:
         name: nfs-utils
         state: present
+
     - name: Create mount point
       ansible.builtin.file:
         path: "{{ nfs_mount_path }}"
         state: directory
+
     - name: Mount NFS share (and persist in fstab)
       ansible.posix.mount:
         src: "{{ nfs_server_ip }}:{{ nfs_export_path }}"
@@ -129,11 +139,13 @@ nfs_group=nfsusers
         fstype: nfs
         opts: defaults,_netdev
         state: mounted
+
     - name: Create NFS shared group (same GID as server)
       ansible.builtin.group:
         name: "{{ nfs_group }}"
         gid: "{{ nfs_gid }}"
         state: present
+
     - name: Add vagrant user to the shared group
       ansible.builtin.user:
         name: "{{ ansible_user }}"

@@ -1,4 +1,4 @@
-### Task 3 Steps
+### Task 3 - Ansible 
 
 ## Anisble 
 Is a tool to configurate and manage servers and apps. In this lab I'm using it to configurate the VMs created with Vagrant in task 2. The `.ini` file specify variables that the `.yml` file (playbook) refers to in the instructions/tasks for the configuration. Ansible connects over SSH to apply them.

@@ -1,4 +1,4 @@
-# Task 4 Steps 
+# Task 4 - File Share to Windows 
 
 I installed and configured Samba on my existing NFS server to allow file sharing between Windows and Linux. 
 Shared folder on server: `/srv/nfs/shared`. From Windows: `\\192.168.56.10\share`.

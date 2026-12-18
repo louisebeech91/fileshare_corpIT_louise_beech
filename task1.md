@@ -77,3 +77,22 @@ sudo chmod g+s /srv/nfs/share
 ```
 The `g+s` flag makes new files in the folder automatically gets the `nfsusers` no matter who creates it.
 
+### Test
+
+15. I created a test file on each machine:
+```bash
+# on the clients
+touch /mnt/nfs/share/from_client1.txt     
+touch /mnt/nfs/share/from_client2.txt     
+# on the server
+touch /srv/nfs/share/from_server.txt
+
+# on the clients
+ls -l /mnt/nfs/share
+# on the server
+ls -l /srv/nfs/share
+```
+
+They are successfully shared in the `share` directory! 
+
+![Test files with permission and group check](images/task1_test.png)
